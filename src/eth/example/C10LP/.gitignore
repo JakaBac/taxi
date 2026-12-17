@@ -1,0 +1,9 @@
+# Quartus build outputs (fpga/fpga)
+fpga/fpga/*
+!fpga/fpga/Makefile
+
+# simulation outputs
+fpga/tb/**/sim_build*/
+fpga/tb/**/__pycache__/
+fpga/tb/**/results.xml
+fpga/tb/**/*.log
