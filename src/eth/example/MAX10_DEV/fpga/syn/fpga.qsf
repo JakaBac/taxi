@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+#
+# Settings for the Intel MAX 10 FPGA Development Kit
+# part: 10M50DAF484I6G
+# Pin locations from the kit's golden top design (max10_top.qsf) and
+# the kit user guide (683460)
+
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP "-40"
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "2.5 V"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED WITH WEAK PULL-UP"
+# internal configuration: single image with RAM initialization (needed for the
+# initialized RAMs/ROMs in the design)
+set_global_assignment -name INTERNAL_FLASH_UPDATE_MODE "SINGLE IMAGE WITH ERAM"
+set_global_assignment -name ON_CHIP_BITSTREAM_DECOMPRESSION OFF
+
+# 50 MHz clock (U2 programmable oscillator, default 50 MHz)
+set_location_assignment PIN_M9 -to clk_50_max10
+set_instance_assignment -name IO_STANDARD "2.5 V" -to clk_50_max10
+
+# CPU reset push button (S6), active low
+set_location_assignment PIN_D9 -to fpga_resetn
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to fpga_resetn
+
+# User push buttons (S1-S4), active low
+set_location_assignment PIN_L22 -to user_pb[0]
+set_location_assignment PIN_M21 -to user_pb[1]
+set_location_assignment PIN_M22 -to user_pb[2]
+set_location_assignment PIN_N21 -to user_pb[3]
+set_instance_assignment -name IO_STANDARD "1.5 V" -to user_pb[*]
+
+# User DIP switches (SW1.1-SW1.4, SW2.1)
+set_location_assignment PIN_H21 -to user_dipsw[0]
+set_location_assignment PIN_H22 -to user_dipsw[1]
+set_location_assignment PIN_J21 -to user_dipsw[2]
+set_location_assignment PIN_J22 -to user_dipsw[3]
+set_location_assignment PIN_G19 -to user_dipsw[4]
+set_instance_assignment -name IO_STANDARD "1.5 V" -to user_dipsw[*]
+
+# User LEDs (D15-D19), active low
+set_location_assignment PIN_T20  -to user_led[0]
+set_location_assignment PIN_U22  -to user_led[1]
+set_location_assignment PIN_U21  -to user_led[2]
+set_location_assignment PIN_AA21 -to user_led[3]
+set_location_assignment PIN_AA22 -to user_led[4]
+set_instance_assignment -name IO_STANDARD "1.5 V" -to user_led[*]
+
+# USB-UART (FT232R)
+set_location_assignment PIN_Y19 -to uart_rx
+set_location_assignment PIN_W18 -to uart_tx
+set_instance_assignment -name IO_STANDARD "2.5 V" -to uart_rx
+set_instance_assignment -name IO_STANDARD "2.5 V" -to uart_tx
+
+# Ethernet PHY A (Marvell 88E1111, RGMII)
+set_location_assignment PIN_P3 -to eneta_rx_clk
+set_location_assignment PIN_N9 -to eneta_rx_d[0]
+set_location_assignment PIN_T1 -to eneta_rx_d[1]
+set_location_assignment PIN_N1 -to eneta_rx_d[2]
+set_location_assignment PIN_T3 -to eneta_rx_d[3]
+set_location_assignment PIN_T2 -to eneta_rx_dv
+set_location_assignment PIN_T5 -to eneta_gtx_clk
+set_location_assignment PIN_R5 -to eneta_tx_d[0]
+set_location_assignment PIN_P5 -to eneta_tx_d[1]
+set_location_assignment PIN_W1 -to eneta_tx_d[2]
+set_location_assignment PIN_W2 -to eneta_tx_d[3]
+set_location_assignment PIN_R4 -to eneta_tx_en
+set_location_assignment PIN_P4 -to eneta_tx_er
+set_location_assignment PIN_V8 -to eneta_resetn
+set_location_assignment PIN_V7 -to eneta_intn
+#set_location_assignment PIN_Y6 -to enet_mdc
+#set_location_assignment PIN_Y5 -to enet_mdio
+set_instance_assignment -name IO_STANDARD "2.5 V" -to eneta_rx_clk
+set_instance_assignment -name IO_STANDARD "2.5 V" -to eneta_rx_d[*]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to eneta_rx_dv
+set_instance_assignment -name IO_STANDARD "2.5 V" -to eneta_gtx_clk
+set_instance_assignment -name IO_STANDARD "2.5 V" -to eneta_tx_d[*]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to eneta_tx_en
+set_instance_assignment -name IO_STANDARD "2.5 V" -to eneta_tx_er
+set_instance_assignment -name IO_STANDARD "2.5 V" -to eneta_resetn
+set_instance_assignment -name IO_STANDARD "2.5 V" -to eneta_intn
